@@ -1,12 +1,15 @@
 /** Editorial summaries of upstream CHANGELOG.md; dates are upstream release dates. */
-export const changelog = [
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  en: string[];
+  'zh-CN': string[];
+}
+
+export const changelog: ChangelogEntry[] = [
   {
     version: '1.1.1',
     date: '2026-10-29',
-    title: {
-      en: 'Back to the right message.',
-      'zh-CN': '点一下通知，回到那封邮件。',
-    },
     en: [
       'Clicking a system new-mail notification restores NextMail and opens the corresponding message. A summary notification opens the last message in that batch.',
       'On Windows, only clicks on currently displayed banners are supported. Notification Center history and locating a message after the app has fully quit are not supported.',
@@ -21,10 +24,6 @@ export const changelog = [
   {
     version: '1.1.0',
     date: '2026-10-29',
-    title: {
-      en: 'Notifications that feel at home.',
-      'zh-CN': '系统通知，更自然地提醒。',
-    },
     en: [
       'Added optional system notifications, with a count summary or the last new message’s preview when multiple messages arrive.',
       'Expanded mail-server discovery for common providers and custom domains.',
@@ -39,7 +38,6 @@ export const changelog = [
   {
     version: '1.0.1',
     date: '2026-10-29',
-    title: { en: 'Meet Nova.', 'zh-CN': '遇见 Nova。' },
     en: [
       'Introduced Nova as the default interface style, with Lyra still available through visual style previews in settings.',
       'Added drag-and-drop for single or multiple messages into folders and favorites.',
@@ -54,10 +52,6 @@ export const changelog = [
   {
     version: '1.0.0',
     date: '2026-10-27',
-    title: {
-      en: 'A milestone for everyday email.',
-      'zh-CN': '日常邮件体验的新起点。',
-    },
     en: [
       'Redesigned the rich-text composer, adding system font previews, custom sizes, and more text colors.',
       'Added editing and resending sent messages, and improved preservation of server drafts.',
@@ -72,10 +66,6 @@ export const changelog = [
   {
     version: '0.9.0',
     date: '2026-09-12',
-    title: {
-      en: 'A preview, before the full story.',
-      'zh-CN': '先有预览，再读全文。',
-    },
     en: [
       'Prepare a short plain-text preview when new messages arrive, with stable list height and no automatic full-body or attachment download.',
       'Refined English and Chinese UI, system appearance defaults, icons, and title-bar styling.',
@@ -88,10 +78,6 @@ export const changelog = [
   {
     version: '0.8.8',
     date: '2026-09-11',
-    title: {
-      en: 'Care for large mailboxes.',
-      'zh-CN': '继续打磨大型邮箱体验。',
-    },
     en: [
       'Bounded virtual-list measurements, observers, body-query caches, and incoming event pressure during large syncs.',
       'Added safer error classification and structured, redacted logging.',
@@ -106,10 +92,6 @@ export const changelog = [
   {
     version: '0.8.7',
     date: '2026-09-11',
-    title: {
-      en: 'Progress, message by message.',
-      'zh-CN': '邮件逐封到达，界面逐步呈现。',
-    },
     en: [
       'Added a process-only bilingual demo mode with fictional business messages.',
       'Introduced virtualized lists and bounded per-frame arrival handling, alongside reusable sync sessions.',
@@ -124,10 +106,6 @@ export const changelog = [
   {
     version: '0.8.6',
     date: '2026-09-08',
-    title: {
-      en: 'Keep your people together.',
-      'zh-CN': '联系人分组，写信更顺手。',
-    },
     en: [
       'Added account-scoped contact group management, including creation, renaming, deletion, search, and member selection.',
       'Added group-name completion in To, Cc, and Bcc fields, with duplicate-address removal and keyboard navigation.',

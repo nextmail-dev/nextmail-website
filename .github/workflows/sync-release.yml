@@ -1,0 +1,79 @@
+name: Sync Upstream Release
+
+on:
+  repository_dispatch:
+    types:
+      - nextmail-release-published
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Optional NextMail release tag (e.g. v1.2.0)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync release data and verify site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync upstream release snapshots and bilingual changelog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_TAG: ${{ github.event.client_payload.tag || inputs.tag || '' }}
+          TARGET_SHA: ${{ github.event.client_payload.sha || '' }}
+        run: |
+          args=()
+          if [[ -n "$TARGET_TAG" ]]; then
+            args+=(--tag "$TARGET_TAG")
+          fi
+          if [[ -n "$TARGET_SHA" ]]; then
+            args+=(--sha "$TARGET_SHA")
+          fi
+          node scripts/sync-release.mjs "${args[@]}"
+
+      - name: Format generated files
+        run: pnpm format
+
+      - name: Verify website checks, build, and tests
+        run: |
+          pnpm check
+          pnpm lint
+          pnpm format:check
+          pnpm build
+          pnpm test
+
+      - name: Commit and push updated release data
+        env:
+          TARGET_TAG: ${{ github.event.client_payload.tag || inputs.tag || 'latest' }}
+        run: |
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "No website data changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(release): sync website data for ${TARGET_TAG}"
+          git push origin HEAD:main

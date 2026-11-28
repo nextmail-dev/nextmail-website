@@ -1575,15 +1575,16 @@ h3 {
   padding: 2px 7px;
 }
 .changelog-entry h2 {
-  font-family: var(--font-serif);
-  font-size: 35px;
-  line-height: 1.2;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  line-height: 1.25;
 }
 .changelog-entry h2 > a {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  color: var(--ink);
+  transition: color 0.16s ease;
+}
+.changelog-entry h2 > a:hover {
   color: var(--accent);
-  margin-right: 14px;
 }
 .changelog-entry ul {
   margin: 20px 0 0;
@@ -2005,11 +2006,7 @@ h3 {
     gap: 40px;
   }
   .changelog-entry h2 {
-    font-size: 30px;
-  }
-  .changelog-entry h2 a {
-    display: block;
-    margin-bottom: 8px;
+    font-size: 20px;
   }
 }
 @media (max-width: 540px) {

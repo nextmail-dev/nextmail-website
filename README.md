@@ -55,7 +55,7 @@ tests/                  Node 原生测试，无额外测试运行器
 - **品牌与来源**：编辑 `src/config/brand.mjs`。Astro、页面元数据、robots、下载刷新与品牌图片生成脚本共用此配置；域名变更后重新生成品牌图片并构建。
 - **双语文案**：编辑 `src/i18n/ui.ts`。中文词典与英文使用相同类型，遗漏翻译会在检查时被发现。语言切换保留当前页面与锚点。
 - **文档**：在 `src/content/docs/en/` 和 `zh-CN/` 成对维护 MDX。Frontmatter 的 `docSlug` 为页面键，`order` 控制导航顺序，`source` 指向事实来源。不要使用 Astro 保留的 `slug` 覆盖跨语言 ID。新增分类时同步扩展 schema；新增文档后搜索索引与右侧目录会自动生成。
-- **更新日志**：根据主仓库 CHANGELOG 手工整理 `src/data/changelog.ts` 的双语摘要，保持实际版本号与日期。页面明确为近期精选，并链接完整上游历史。构建时若发现更新但尚未整理的 release，会先显示真实版本、日期及原始说明入口。
+- **更新日志**：主仓库发布时同步维护中文 `CHANGELOG.md` 与英文 `CHANGELOG_EN.md`；官网工作流 `.github/workflows/sync-release.yml` 在主仓库 Release 正式公开后自动运行 `pnpm sync:release`，刷新 `src/data/upstream/` 快照与无标题双语 `src/data/changelog.ts`，校验通过后自动推送 `main` 触发 Cloudflare Pages 部署。构建时若发现更新但尚未整理的 release，也会先显示真实版本、日期及原始说明入口。
 - **下载版本**：`pnpm sync:upstream` 从 GitHub Releases API 获取已发布正式与预发布版本，保留真实 `browser_download_url`。`pnpm build` 会自动刷新，失败时使用带核实日期的已提交快照并输出提示。页面同时保留 GitHub 备用和历史入口。新产品版本发布后需重新构建官网，不会在每次访问时自动刷新。
 - **离线构建**：网络失败时保留已核实快照与日期；若连快照也不存在，则生成只有 GitHub Releases 备用入口的下载页，不编造版本或文件。测试在临时目录中覆盖这两种情况。
 - **截图**：来自主仓库 `assets/screenshots/workspace`，已移除外围透明留白，保留真实窗口和内容。中英文均有浅色与深色。替换图片后 Astro 会重新生成 WebP。写信、文件夹等流程示意均标注为示意，不能用伪造截图替换。

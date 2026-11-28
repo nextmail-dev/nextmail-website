@@ -1,6 +1,105 @@
 {
-  "checkedAt": "2026-10-31T03:25:04.585Z",
+  "checkedAt": "2026-11-28T05:50:01.248Z",
   "releases": [
+    {
+      "tag": "v1.2.1",
+      "name": "NextMail v1.2.1",
+      "publishedAt": "2026-11-28T05:49:34Z",
+      "prerelease": false,
+      "url": "https://github.com/nextmail-dev/nextmail/releases/tag/v1.2.1",
+      "assets": [
+        {
+          "name": "latest-cn.json",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/latest-cn.json",
+          "size": 7792
+        },
+        {
+          "name": "latest.json",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/latest.json",
+          "size": 7484
+        },
+        {
+          "name": "NextMail-1.2.1-1.x86_64.rpm",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail-1.2.1-1.x86_64.rpm",
+          "size": 15000549
+        },
+        {
+          "name": "NextMail-1.2.1-1.x86_64.rpm.sig",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail-1.2.1-1.x86_64.rpm.sig",
+          "size": 436
+        },
+        {
+          "name": "NextMail_1.2.1_aarch64.app.tar.gz",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_aarch64.app.tar.gz",
+          "size": 12678671
+        },
+        {
+          "name": "NextMail_1.2.1_aarch64.app.tar.gz.sig",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_aarch64.app.tar.gz.sig",
+          "size": 424
+        },
+        {
+          "name": "NextMail_1.2.1_aarch64.dmg",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_aarch64.dmg",
+          "size": 12541939
+        },
+        {
+          "name": "NextMail_1.2.1_amd64.AppImage",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_amd64.AppImage",
+          "size": 92109304
+        },
+        {
+          "name": "NextMail_1.2.1_amd64.AppImage.sig",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_amd64.AppImage.sig",
+          "size": 440
+        },
+        {
+          "name": "NextMail_1.2.1_amd64.deb",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_amd64.deb",
+          "size": 14995012
+        },
+        {
+          "name": "NextMail_1.2.1_amd64.deb.sig",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_amd64.deb.sig",
+          "size": 432
+        },
+        {
+          "name": "NextMail_1.2.1_x64-setup.exe",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_x64-setup.exe",
+          "size": 8600751
+        },
+        {
+          "name": "NextMail_1.2.1_x64-setup.exe.sig",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_x64-setup.exe.sig",
+          "size": 436
+        },
+        {
+          "name": "NextMail_1.2.1_x64.app.tar.gz",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_x64.app.tar.gz",
+          "size": 13268133
+        },
+        {
+          "name": "NextMail_1.2.1_x64.app.tar.gz.sig",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_x64.app.tar.gz.sig",
+          "size": 424
+        },
+        {
+          "name": "NextMail_1.2.1_x64.dmg",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_x64.dmg",
+          "size": 13245515
+        },
+        {
+          "name": "NextMail_1.2.1_x64_en-US.msi",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_x64_en-US.msi",
+          "size": 12345344
+        },
+        {
+          "name": "NextMail_1.2.1_x64_en-US.msi.sig",
+          "url": "https://github.com/nextmail-dev/nextmail/releases/download/v1.2.1/NextMail_1.2.1_x64_en-US.msi.sig",
+          "size": 436
+        }
+      ]
+    },
     {
       "tag": "v1.1.1",
       "name": "NextMail v1.1.1",

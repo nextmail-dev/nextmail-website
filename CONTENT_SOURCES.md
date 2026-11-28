@@ -1,6 +1,6 @@
 # 内容来源与核实边界
 
-核实日期：2026-10-31。主仓库：[nextmail-dev/nextmail](https://github.com/nextmail-dev/nextmail)，产品资料依据提交 `1a7b314eacc05afb58e34783a39d1fd1a5a65867`（v1.1.1）。
+核实日期：2026-11-28。主仓库：[nextmail-dev/nextmail](https://github.com/nextmail-dev/nextmail)，产品资料依据提交 `4fa4e3fffae5a4800a727d86c4a62756c9fe98a2`（v1.2.1）。
 
 工作区截图已同步至 [00264c7](https://github.com/nextmail-dev/nextmail/commit/00264c73831b0a765fcce021e8ac7fe4c6163a1c)（2026-10-30）。中英文浅色与深色四张图片均校验了上游 Git blob SHA，只移除外围透明留白，保留原始窗口与内容；首页、功能展示和双语社交分享图共用这些素材。
 
